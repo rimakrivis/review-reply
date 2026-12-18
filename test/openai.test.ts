@@ -15,14 +15,14 @@ describe("buildRequestBody", () => {
     expect(b.response_format.json_schema.strict).toBe(true);
     expect(b.messages).toEqual([{ role: "system", content: "sys" }, { role: "user", content: "usr" }]);
   });
-  it("uses reasoning settings for gpt-5 and o-series models", () => {
-    expect(isReasoningModel("gpt-5-nano")).toBe(true);
+  it("uses reasoning settings for gpt-5, gpt-6 and o-series models", () => {
+    expect(isReasoningModel("gpt-6-luna")).toBe(true);
+    expect(isReasoningModel("gpt-5.4-mini")).toBe(true);
     expect(isReasoningModel("o4-mini")).toBe(true);
     expect(isReasoningModel("gpt-4.1-nano")).toBe(false);
-    const b = buildRequestBody("gpt-5-nano", prompt) as any;
+    const b = buildRequestBody("gpt-6-luna", prompt) as any;
     expect(b.temperature).toBeUndefined();
-    expect(b.reasoning_effort).toBe("minimal");
-    expect((buildRequestBody("gpt-5.4-mini", prompt) as any).reasoning_effort).toBe("low");
+    expect(b.reasoning_effort).toBe("low");
   });
 });
 

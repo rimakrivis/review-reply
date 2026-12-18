@@ -6,9 +6,9 @@ import { ProviderError, type AIProvider } from "./provider";
 
 const URL = "https://api.openai.com/v1/chat/completions";
 
-/** Reasoning models (gpt-5 family, o-series) reject `temperature` and accept `reasoning_effort`. */
+/** Reasoning models (gpt-5 and newer, o-series) reject `temperature` and accept `reasoning_effort`. */
 export function isReasoningModel(model: string): boolean {
-  return /^(gpt-5|o\d)/i.test(model);
+  return /^(gpt-([5-9]|\d\d)|o\d)/i.test(model);
 }
 
 /** What kind of answer a request asks for. */
@@ -62,7 +62,7 @@ export function buildRequestBody(model: string, prompt: Prompt, spec: RequestSpe
   };
   if (isReasoningModel(model)) {
     // Keep hidden reasoning cheap and fast. The budget includes reasoning tokens.
-    body.reasoning_effort = /^gpt-5(-|$)/i.test(model) ? "minimal" : "low";
+    body.reasoning_effort = "low";
     body.max_completion_tokens = spec.reasoningMaxTokens;
   } else {
     body.temperature = spec.temperature;

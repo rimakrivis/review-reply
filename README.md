@@ -20,7 +20,7 @@ A human always stays in control. The extension only types a draft into the reply
 - **Urgent topics.** Each business lists what must never be missed, such as violence or hygiene. Matching reviews appear first in the report.
 - **Backup.** **Export everything** saves all profiles, review history and reports in one file. **Import everything…** restores it on another computer.
 - **Safe by default.** Built-in rules stop the AI from admitting liability, promising refunds or repeating personal details. The prompt tells the model to treat review text as data, never as instructions. The sample reviews include an "ignore previous instructions" attempt so you can check this.
-- **Cheap.** Works with any OpenAI chat model. With `gpt-4o-mini`, a reply costs a small fraction of a cent.
+- **Cheap.** Works with any OpenAI chat model. With `gpt-6-luna`, a reply costs a small fraction of a cent.
 - **Private.** Your API key stays in your browser. Reviews are sent only to OpenAI, and reports are made without reviewer names. There is no server.
 
 ![Settings page](docs/settings.png)
@@ -155,15 +155,16 @@ The model is a setting. Any OpenAI chat model id works through "Other model…".
 
 | Model | Notes |
 |---|---|
-| `gpt-4o-mini` | Default. Fast, cheap, writes well. |
-| `gpt-4.1-nano` | Cheaper. Good for simple, short replies. |
-| `gpt-4.1-mini` | More natural writing, still cheap. |
-| `gpt-5-nano` / `gpt-5-mini` | Reasoning models. Slower, better at tricky reviews. |
+| `gpt-6-luna` | Default. Cheapest, fast. |
+| `gpt-5.4-mini` | About 8× the price. |
+| `gpt-6.1-terra` | Strongest of the three, about 10× the price. |
+
+OpenAI switches old models off. If your saved choice was one of the old ones this extension offered (`gpt-4o-mini`, `gpt-4.1-*`, `gpt-5-nano`, `gpt-5-mini`), it moves to the default by itself.
 
 Check [OpenAI's pricing page](https://openai.com/api/pricing/) for current prices. To compare models on your own reviews:
 
 ```bash
-OPENAI_API_KEY=sk-... npm run eval -- --models gpt-4o-mini,gpt-4.1-nano,gpt-5-nano
+OPENAI_API_KEY=sk-... npm run eval -- --models gpt-6-luna,gpt-5.4-mini
 # optional: --profile my-bar.reviewreply.json --reviews my-reviews.json --out results.md
 ```
 

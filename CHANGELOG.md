@@ -4,6 +4,13 @@ All notable changes to ReviewReply are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **New default model: `gpt-6-luna`.** OpenAI switches `gpt-4o-mini` and `gpt-4.1-mini` off on 14 January 2027, and has
+  already switched off `gpt-4.1-nano`, `gpt-5-nano` and `gpt-5-mini`. A saved choice of one of these moves to the new
+  default by itself.
+
 ## [0.4.0] - 2026-10-14
 
 ### Added

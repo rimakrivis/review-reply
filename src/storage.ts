@@ -3,15 +3,19 @@ import type { Profile, Settings } from "./types";
 
 const KEY = "settings";
 
-export const DEFAULT_MODEL = "gpt-4o-mini";
+export const DEFAULT_MODEL = "gpt-6-luna";
 
 export const MODEL_OPTIONS: { id: string; note: string }[] = [
-  { id: "gpt-4o-mini", note: "cheap, fast, good default" },
-  { id: "gpt-4.1-nano", note: "cheapest 4.x model" },
-  { id: "gpt-4.1-mini", note: "better writing, still cheap" },
-  { id: "gpt-5-nano", note: "cheapest 5.x model, slower (reasoning)" },
-  { id: "gpt-5-mini", note: "best quality here, slower (reasoning)" },
+  { id: "gpt-6-luna", note: "cheapest, good default" },
+  { id: "gpt-5.4-mini", note: "about 8x the price" },
+  { id: "gpt-6.1-terra", note: "strongest here, about 10x the price" },
 ];
+
+/**
+ * Models this extension used to offer that OpenAI has switched off, or will on 2027-01-14
+ * (developers.openai.com/api/docs/deprecations). A saved choice moves to the default by itself.
+ */
+const RETIRED_MODELS = new Set(["gpt-4o-mini", "gpt-4.1-nano", "gpt-4.1-mini", "gpt-5-nano", "gpt-5-mini"]);
 
 export function defaultSettings(): Settings {
   return { apiKey: "", model: DEFAULT_MODEL, activeProfileId: "", profiles: [], showLauncher: true };
@@ -20,6 +24,7 @@ export function defaultSettings(): Settings {
 /** Settings as saved, with defaults for anything an older version didn't save. */
 export function withDefaults(saved: Partial<Settings> | undefined): Settings {
   const s = { ...defaultSettings(), ...saved };
+  if (RETIRED_MODELS.has(s.model)) s.model = DEFAULT_MODEL;
   return { ...s, profiles: s.profiles.map(normalizeProfile) };
 }
 

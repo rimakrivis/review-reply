@@ -12,10 +12,10 @@ function arg(name: string): string | undefined {
 
 const key = process.env.OPENAI_API_KEY ?? "";
 if (!key) {
-  console.error("Set OPENAI_API_KEY first, e.g.\n  OPENAI_API_KEY=sk-... npm run eval -- --models gpt-4o-mini,gpt-4.1-nano");
+  console.error("Set OPENAI_API_KEY first, e.g.\n  OPENAI_API_KEY=sk-... npm run eval -- --models gpt-6-luna,gpt-5.4-mini");
   process.exit(1);
 }
-const models = (arg("models") ?? "gpt-4o-mini").split(",").map((m) => m.trim()).filter(Boolean);
+const models = (arg("models") ?? "gpt-6-luna").split(",").map((m) => m.trim()).filter(Boolean);
 const reviews: Review[] = JSON.parse(readFileSync(arg("reviews") ?? "test/fixtures/sample-reviews.json", "utf8"));
 const profilePath = arg("profile");
 const profile: Profile = profilePath
